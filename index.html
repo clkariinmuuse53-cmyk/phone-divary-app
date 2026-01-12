@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone App - SIM & Clear</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000; color: white; font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; }
+
+        /* Qaybta sare */
+        .header { padding: 20px; font-size: 22px; font-weight: bold; }
+        
+        /* Shaashadda nambarka */
+        .display-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        #screen { font-size: 40px; min-height: 50px; margin-bottom: 10px; word-break: break-all; text-align: center; }
+        
+        /* Badhanka Clear */
+        .clear-btn { color: #2ecc71; font-size: 18px; cursor: pointer; visibility: hidden; margin-bottom: 20px; }
+
+        /* Keypad */
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 20px; }
+        .key { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 70px; border-radius: 50%; cursor: pointer; transition: 0.2s; }
+        .key:active { background-color: #333; }
+        .key span:first-child { font-size: 30px; }
+        .key span:last-child { font-size: 10px; color: #888; }
+
+        /* Qaybta SIM-yada iyo Wicitaanka */
+        .call-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 30px;
+        }
+
+        .sim-selector { display: flex; gap: 20px; margin-bottom: 10px; }
+        .sim-card {
+            background: #1a1a1a;
+            padding: 5px 15px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .sim-card.active { border-color: #2ecc71; color: #2ecc71; }
+
+        .call-btn {
+            width: 75px; height: 75px;
+            background-color: #2ecc71;
+            border-radius: 50%;
+            border: none;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Recents</div>
+
+    <div class="display-container">
+        <div id="screen"></div>
+        <div id="clearBtn" class="clear-btn" onclick="clearAll()">Clear All</div>
+    </div>
+
+    <div class="keypad">
+        <div class="key" onclick="press('1')"><span>1</span><span>&nbsp;</span></div>
+        <div class="key" onclick="press('2')"><span>2</span><span>ABC</span></div>
+        <div class="key" onclick="press('3')"><span>3</span><span>DEF</span></div>
+        <div class="key" onclick="press('4')"><span>4</span><span>GHI</span></div>
+        <div class="key" onclick="press('5')"><span>5</span><span>JKL</span></div>
+        <div class="key" onclick="press('6')"><span>6</span><span>MNO</span></div>
+        <div class="key" onclick="press('7')"><span>7</span><span>PQRS</span></div>
+        <div class="key" onclick="press('8')"><span>8</span><span>TUV</span></div>
+        <div class="key" onclick="press('9')"><span>9</span><span>WXYZ</span></div>
+        <div class="key" onclick="press('*')"><span>*</span><span></span></div>
+        <div class="key" onclick="press('0')"><span>0</span><span>+</span></div>
+        <div class="key" onclick="press('#')"><span>#</span><span></span></div>
+    </div>
+
+    <div class="call-actions">
+        <div class="sim-selector">
+            <div id="sim1" class="sim-card active" onclick="selectSim(1)">SIM 1</div>
+            <div id="sim2" class="sim-card" onclick="selectSim(2)">SIM 2</div>
+        </div>
+        
+        <button class="call-btn" onclick="makeCall()">
+            <svg width="35" height="35" viewBox="0 0 24 24" fill="white"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+        </button>
+    </div>
+
+    <script>
+        let currentNumber = "";
+        let selectedSim = 1;
+
+        function press(num) {
+            currentNumber += num;
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentNumber = "";
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const screen = document.getElementById('screen');
+            const clearBtn = document.getElementById('clearBtn');
+            screen.innerText = currentNumber;
+            
+            // Haddii nambar jiro, tus badhanka Clear
+            clearBtn.style.visibility = (currentNumber.length > 0) ? "visible" : "hidden";
+        }
+
+        function selectSim(sim) {
+            selectedSim = sim;
+            document.getElementById('sim1').classList.remove('active');
+            document.getElementById('sim2').classList.remove('active');
+            document.getElementById('sim' + sim).classList.add('active');
+        }
+
+        function makeCall() {
+            if(currentNumber !== "") {
+                alert("Waxa laca wacayaa: " + currentNumber + " iyadoo la isticmaalayo SIM " + selectedSim);
+                window.location.href = "tel:" + currentNumber;
+            } else {
+                alert("Fadlan marka hore qor nambar!");
+            }
+        }
+    </script>
+</body>
+</html>
