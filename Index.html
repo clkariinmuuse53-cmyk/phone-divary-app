@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock - Saacadaha Aduunka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2d388a, #4a56b5);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .search-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        #cityInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            outline: none;
+        }
+        
+        #cityInput::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-box button {
+            padding: 15px 30px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .popular-cities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .city-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .city-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .clock-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .clock-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .clock-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .city-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .time {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .date {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .timezone {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 50, 50, 0.2);
+            color: #ff6b6b;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-btn:hover {
+            background: rgba(255, 50, 50, 0.4);
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .clock-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 World Clock - Saacadaha Aduunka</h1>
+            <p class="subtitle">Watch time zones from around the world in real-time</p>
+        </header>
+        
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name (e.g. Dubai, London, Tokyo)...">
+                <button onclick="addCity()">Add City</button>
+            </div>
+            
+            <div class="popular-cities">
+                <div class="city-btn" onclick="addPopularCity('London')">London</div>
+                <div class="city-btn" onclick="addPopularCity('New York')">New York</div>
+                <div class="city-btn" onclick="addPopularCity('Tokyo')">Tokyo</div>
+                <div class="city-btn" onclick="addPopularCity('Dubai')">Dubai</div>
+                <div class="city-btn" onclick="addPopularCity('Moscow')">Moscow</div>
+                <div class="city-btn" onclick="addPopularCity('Mogadishu')">Mogadishu</div>
+                <div class="city-btn" onclick="addPopularCity('Sydney')">Sydney</div>
+                <div class="city-btn" onclick="addPopularCity('Paris')">Paris</div>
+            </div>
+        </section>
+        
+        <div id="clockList" class="clock-list">
+            <!-- Clocks will be added here dynamically -->
+        </div>
+        
+        <footer>
+            <p>World Clock - Saacadaha Aduunka &copy; 2023 | All times are updated in real-time</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initial cities to display
+        const initialCities = ['London', 'New York', 'Dubai', 'Tokyo', 'Mogadishu'];
+        
+        // Timezone data for major cities
+        const timezoneData = {
+            'London': 'Europe/London',
+            'New York': 'America/New_York',
+            'Tokyo': 'Asia/Tokyo',
+            'Dubai': 'Asia/Dubai',
+            'Moscow': 'Europe/Moscow',
+            'Mogadishu': 'Africa/Mogadishu',
+            'Sydney': 'Australia/Sydney',
+            'Paris': 'Europe/Paris',
+            'Berlin': 'Europe/Berlin',
+            'Beijing': 'Asia/Shanghai',
+            'Cairo': 'Africa/Cairo',
+            'Mumbai': 'Asia/Kolkata',
+            'Rio de Janeiro': 'America/Sao_Paulo',
+            'Los Angeles': 'America/Los_Angeles',
+            'Toronto': 'America/Toronto'
+        };
+        
+        // Initialize with default cities
+        document.addEventListener('DOMContentLoaded', function() {
+            initialCities.forEach(city => {
+                addCityClock(city);
+            });
+            updateAllClocks();
+            setInterval(updateAllClocks, 1000);
+        });
+        
+        // Add city from input
+        function addCity() {
+            const cityInput = document.getElementById('cityInput');
+            const cityName = cityInput.value.trim();
+            
+            if (cityName === '') {
+                alert('Please enter a city name');
+                return;
+            }
+            
+            addCityClock(cityName);
+            cityInput.value = '';
+        }
+        
+        // Add popular city from button
+        function addPopularCity(cityName) {
+            addCityClock(cityName);
+        }
+        
+        // Create clock for a city
+        function addCityClock(cityName) {
+            // Check if city already exists
+            const existingClocks = document.querySelectorAll('.clock-card');
+            for (let clock of existingClocks) {
+                if (clock.querySelector('.city-name span').textContent === cityName) {
+                    alert(`${cityName} is already in the clock list`);
+                    return;
+                }
+            }
+            
+            // Get timezone for city
+            const timezone = timezoneData[cityName] || 'UTC';
+            
+            // Create clock card
+            const clockCard = document.createElement('div');
+            clockCard.className = 'clock-card';
+            clockCard.id = `clock-${cityName.replace(/\s+/g, '-').toLowerCase()}`;
+            
+            // Get current time for this city
+            const now = new Date();
+            const options = { timeZone: timezone, hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const timeString = now.toLocaleTimeString('en-US', options);
+            const dateOptions = { timeZone: timezone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+            
+            // Clock card content
+            clockCard.innerHTML = `
+                <button class="remove-btn" onclick="removeCity('${cityName}')">×</button>
+                <div class="city-name">
+                    <span>${cityName}</span>
+                </div>
+                <div class="date">${dateString}</div>
+                <div class="time">${timeString}</div>
+                <div class="timezone">${timezone}</div>
+            `;
+            
+            // Add to clock list
+            document.getElementById('clockList').appendChild(clockCard);
+        }
+        
+        // Remove a city clock
+        function removeCity(cityName) {
+            const clockElement = document.getElementById(`clock-${cityName.replace(/\s+/g, '-').toLowerCase()}`);
+            if (clockElement) {
+                clockElement.remove();
+            }
+        }
+        
+        // Update all clocks
+        function updateAllClocks() {
+            const clockCards = document.querySelectorAll('.clock-card');
+            
+            clockCards.forEach(card => {
+                const cityName = card.querySelector('.city-name span').textContent;
+                const timezone = timezoneData[cityName] || 'UTC';
+                
+                const now = new Date();
+                const options = { timeZone: timezone, hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+                const timeString = now.toLocaleTimeString('en-US', options);
+                const dateOptions = { timeZone: timezone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const dateString = now.toLocaleDateString('en-US', dateOptions);
+                
+                card.querySelector('.time').textContent = timeString;
+                card.querySelector('.date').textContent = dateString;
+            });
+        }
+        
+        // Allow adding city with Enter key
+        document.getElementById('cityInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addCity();
+            }
+        });
+    </script>
+</body>
+</html>
